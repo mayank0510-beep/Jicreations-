@@ -9,6 +9,7 @@ import CartDrawer from '@/components/cart/CartDrawer';
 import CheckoutModal from '@/components/cart/CheckoutModal';
 import WorkshopBookingModal from '@/components/workshop/WorkshopBookingModal';
 import { OrganizationJsonLd } from '@/components/seo/JsonLdSchema';
+import { Analytics } from '@vercel/analytics/next';
 
 const jost = Jost({
   subsets: ['latin'],
@@ -95,6 +96,7 @@ export default function RootLayout({
         <CartDrawer />
         <CheckoutModal />
         <WorkshopBookingModal />
+        <Analytics />
       </body>
     </html>
   );
