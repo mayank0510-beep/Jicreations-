@@ -9,7 +9,6 @@ import CartDrawer from '@/components/cart/CartDrawer';
 import CheckoutModal from '@/components/cart/CheckoutModal';
 import WorkshopBookingModal from '@/components/workshop/WorkshopBookingModal';
 import { OrganizationJsonLd } from '@/components/seo/JsonLdSchema';
-import { Analytics } from '@vercel/analytics/next';
 
 const jost = Jost({
   subsets: ['latin'],
@@ -36,7 +35,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://jicreations.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://jicreations.in'),
   title: 'JiCreations | Handcrafted Art, Laser Cut MDF Bases & DIY Craft Kits',
   description:
     'Shop India\'s premier artisan craft store: Pre-marked MDF bases, handmade ocean resin platters, pure soy candles, custom nameplates & live interactive workshops with kits delivered.',
@@ -54,7 +53,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'JiCreations — Crafting Happiness',
     description: 'Artisan craft supplies, handmade resin decor & live interactive workshops.',
-    url: 'https://jicreations.com',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://jicreations.in',
     siteName: 'JiCreations',
     images: [
       {
@@ -96,7 +95,6 @@ export default function RootLayout({
         <CartDrawer />
         <CheckoutModal />
         <WorkshopBookingModal />
-        <Analytics />
       </body>
     </html>
   );

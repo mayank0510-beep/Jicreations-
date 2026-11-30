@@ -1,0 +1,39 @@
+services:
+  jicreations_frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_WORDPRESS_GRAPHQL_URL: https://jicreations.srv1566293.hstgr.cloud/graphql
+        NEXT_PUBLIC_SITE_URL: https://jicreations.in
+        NEXT_PUBLIC_WP_ADMIN_ORIGIN: https://jicreations.srv1566293.hstgr.cloud
+    container_name: jicreations_frontend
+    restart: unless-stopped
+    expose:
+      - "3000"
+    mem_limit: 512m
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_WORDPRESS_GRAPHQL_URL: https://jicreations.srv1566293.hstgr.cloud/graphql
+      NEXT_PUBLIC_SITE_URL: https://jicreations.in
+      NEXT_PUBLIC_WP_ADMIN_ORIGIN: https://jicreations.srv1566293.hstgr.cloud
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.jicreations-frontend.loadbalancer.server.port=3000"
+      # Immediate Hostinger preview domain (valid SSL immediately)
+      - "traefik.http.routers.jicreations-frontend-preview.rule=Host(`jicreations-store.srv1566293.hstgr.cloud`)"
+      - "traefik.http.routers.jicreations-frontend-preview.entrypoints=websecure"
+      - "traefik.http.routers.jicreations-frontend-preview.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.jicreations-frontend-preview.service=jicreations-frontend"
+      # Custom domain router (activates SSL automatically once DNS A records point to 187.127.148.61)
+      - "traefik.http.routers.jicreations-frontend-domain.rule=Host(`jicreations.in`) || Host(`www.jicreations.in`)"
+      - "traefik.http.routers.jicreations-frontend-domain.entrypoints=websecure"
+      - "traefik.http.routers.jicreations-frontend-domain.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.jicreations-frontend-domain.service=jicreations-frontend"
+    networks:
+      - jicreations_frontend_net
+
+networks:
+  jicreations_frontend_net:
+    driver: bridge
+

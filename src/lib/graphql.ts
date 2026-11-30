@@ -3,7 +3,9 @@
  * Endpoint configured for Hostinger WordPress instance.
  */
 
-const WP_GRAPHQL_ENDPOINT = process.env.NEXT_PUBLIC_WORDPRESS_GRAPHQL_URL || 'https://api.jicreations.com/graphql';
+const WP_GRAPHQL_ENDPOINT =
+  process.env.NEXT_PUBLIC_WORDPRESS_GRAPHQL_URL ||
+  'https://jicreations.srv1566293.hstgr.cloud/graphql';
 
 export async function fetchGraphQL<T = any>(query: string, variables?: Record<string, any>): Promise<T | null> {
   try {

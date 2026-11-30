@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env*.local
+logo.jpeg
+README.md
+HOSTINGER_WORDPRESS_SETUP.md
+*.log
+.DS_Store
+

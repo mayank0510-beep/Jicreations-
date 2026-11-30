@@ -18,7 +18,7 @@ export function ProductJsonLd({ product }: ProductJsonLdProps) {
     },
     offers: {
       '@type': 'Offer',
-      url: `https://jicreations.com/product/${product.slug}`,
+      url: `https://jicreations.in/product/${product.slug}`,
       priceCurrency: 'INR',
       price: product.price,
       availability: product.inStock
@@ -60,14 +60,14 @@ export function WorkshopJsonLd({ workshop }: WorkshopJsonLdProps) {
         : 'https://schema.org/OfflineEventAttendanceMode',
     location: {
       '@type': 'VirtualLocation',
-      url: 'https://jicreations.com/workshops',
+      url: 'https://jicreations.in/workshops',
     },
     offers: {
       '@type': 'Offer',
       price: workshop.priceWorkshopOnly,
       priceCurrency: 'INR',
       availability: 'https://schema.org/InStock',
-      url: `https://jicreations.com/workshops/${workshop.slug}`,
+      url: `https://jicreations.in/workshops/${workshop.slug}`,
     },
     performer: {
       '@type': 'Person',
@@ -88,8 +88,8 @@ export function OrganizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'JiCreations',
-    url: 'https://jicreations.com',
-    logo: 'https://jicreations.com/logo.jpeg',
+    url: 'https://jicreations.in',
+    logo: 'https://jicreations.in/logo.jpeg',
     slogan: 'Crafting Happiness',
     sameAs: [
       'https://www.instagram.com/jicreations',
