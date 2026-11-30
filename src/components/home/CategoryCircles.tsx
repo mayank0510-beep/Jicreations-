@@ -2,9 +2,38 @@
 
 import Link from 'next/link';
 import { CATEGORIES } from '@/data/products';
+import { Product } from '@/types';
 import { ArrowRight } from 'lucide-react';
 
-export default function CategoryCircles() {
+function countForCategory(catSlug: string, products?: Product[], fallback?: number): string {
+  if (catSlug === 'workshops') return '3+ Live';
+  if (!products || products.length === 0) return `${fallback ?? 0}+ Items`;
+  const count = products.filter((p) => {
+    const wc = (p.wcCategories || []).map((c) => c.slug);
+    if (catSlug === 'mdf-paper-cutouts') {
+      return p.category === 'mdf-paper-cutouts' || wc.some((s) => ['mdf', 'mdf-boards-cutouts', 'platters', 'tea-light-holders', 'mandalas', 'dot-mandalas', 'lippan-art'].includes(s));
+    }
+    if (catSlug === 'handmade-art') {
+      return p.category === 'handmade-art' || wc.some((s) => ['handmade-art', 'wall-art', 'crochet', 'ecocast-coasters'].includes(s));
+    }
+    if (catSlug === 'candles') {
+      return p.category === 'candles' || wc.includes('candles') || p.name.toLowerCase().includes('candle');
+    }
+    if (catSlug === 'diy-kits') {
+      return p.category === 'diy-kits' || wc.some((s) => ['diy-kits', 'mosaic-art-kits'].includes(s));
+    }
+    if (catSlug === 'personalised-stationery') {
+      return p.category === 'personalised-stationery' || wc.some((s) => ['envelopes', 'gift-boxes', 'bookmarks', 'magnets', 'tambola-tickets'].includes(s));
+    }
+    if (catSlug === 'festive-collections') {
+      return p.category === 'festive-collections' || wc.some((s) => ['festive', 'holi', 'diwali', 'rakhi', 'wedding'].includes(s));
+    }
+    return p.category === catSlug;
+  }).length;
+  return `${count} ${count === 1 ? 'Item' : 'Items'}`;
+}
+
+export default function CategoryCircles({ products }: { products?: Product[] }) {
   return (
     <section className="py-12 md:py-16 bg-white border-b border-[#EDE8DF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,7 +82,7 @@ export default function CategoryCircles() {
                 {cat.name}
               </h3>
               <span className="text-[11px] text-[#8E8E9A] mt-0.5">
-                {cat.itemCount}+ Items
+                {countForCategory(cat.slug, products, cat.itemCount)}
               </span>
             </Link>
           ))}

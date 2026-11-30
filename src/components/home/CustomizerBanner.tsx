@@ -30,7 +30,7 @@ export default function CustomizerBanner() {
       productId: 'pers-01',
       name: `Custom 3D Nameplate ("${customText}")`,
       slug: 'custom-family-nameplate-acrylic-wood',
-      image: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=800&auto=format&fit=crop&q=80',
+      image: 'https://jicreations.srv1566293.hstgr.cloud/wp-content/uploads/2026/11/IMG-20240725-WA0009.jpg',
       price: 1499,
       originalPrice: 2199,
       quantity: 1,

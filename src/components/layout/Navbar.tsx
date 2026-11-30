@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { CATEGORIES, PRODUCTS } from '@/data/products';
+import { Product } from '@/types';
 import { formatINR } from '@/lib/utils';
 
 export default function Navbar() {
@@ -25,6 +26,8 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [liveProducts, setLiveProducts] = useState<Product[]>(PRODUCTS);
+  const hasFetchedRef = useRef(false);
   const searchRef = useRef<HTMLDivElement>(null);
 
   const { openCart, getCartCount, wishlist } = useStore();
@@ -38,14 +41,27 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (hasFetchedRef.current) return;
+    hasFetchedRef.current = true;
+    fetch('/api/products')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.products?.length > 0) {
+          setLiveProducts(data.products);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   // Filter products for predictive search
   const searchResults = searchQuery.trim()
-    ? PRODUCTS.filter(
+    ? liveProducts.filter(
         (p) =>
           p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.categoryName.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()))
-      ).slice(0, 5)
+      ).slice(0, 6)
     : [];
 
   return (
@@ -113,25 +129,25 @@ export default function Navbar() {
                   </div>
                   <div className="pt-1 space-y-1">
                     <Link
-                      href="/product/pre-marked-mandala-round-base-mdf"
+                      href="/category/mdf-boards-cutouts"
                       className="block p-2 rounded-lg hover:bg-[#FAF7F2] text-[#1E1E24] hover:text-[#9D1B28] transition-colors"
                     >
-                      <span className="font-semibold block text-xs">Pre-Marked Mandala Bases</span>
-                      <span className="text-[10px] text-gray-500">Laser-etched guide lines</span>
+                      <span className="font-semibold block text-xs">MDF Boards &amp; Cutouts</span>
+                      <span className="text-[10px] text-gray-500">Circle, square, rectangle &amp; bandarwal</span>
                     </Link>
                     <Link
-                      href="/product/traditional-royal-jharokha-3d-layered-mdf"
+                      href="/category/platters"
                       className="block p-2 rounded-lg hover:bg-[#FAF7F2] text-[#1E1E24] hover:text-[#9D1B28] transition-colors"
                     >
-                      <span className="font-semibold block text-xs">3D Layered Jharokhas</span>
-                      <span className="text-[10px] text-gray-500">Rajasthani architectural frames</span>
+                      <span className="font-semibold block text-xs">MDF Platters &amp; Trays</span>
+                      <span className="text-[10px] text-gray-500">Palette shapes &amp; tika platters</span>
                     </Link>
                     <Link
-                      href="/product/vintage-floral-decoupage-paper-pack"
+                      href="/category/tea-light-holders"
                       className="block p-2 rounded-lg hover:bg-[#FAF7F2] text-[#1E1E24] hover:text-[#9D1B28] transition-colors"
                     >
-                      <span className="font-semibold block text-xs">Decoupage Sheets (80 GSM)</span>
-                      <span className="text-[10px] text-gray-500">Matte botanical paper pack</span>
+                      <span className="font-semibold block text-xs">MDF Tea Light Holders</span>
+                      <span className="text-[10px] text-gray-500">Pillar sets &amp; festive coasters</span>
                     </Link>
                   </div>
                 </div>
@@ -155,25 +171,25 @@ export default function Navbar() {
                   </div>
                   <div className="pt-1 space-y-1">
                     <Link
-                      href="/product/emerald-ocean-waves-resin-serving-platter"
+                      href="/category/dot-mandalas"
                       className="block p-2 rounded-lg hover:bg-[#FAF7F2] text-[#1E1E24] hover:text-[#9D1B28] transition-colors"
                     >
-                      <span className="font-semibold block text-xs">Ocean Resin Platters</span>
-                      <span className="text-[10px] text-gray-500">Live-edge acacia with brass</span>
+                      <span className="font-semibold block text-xs">Dot Mandala Art</span>
+                      <span className="text-[10px] text-gray-500">Wall panels, mirrors &amp; coasters</span>
                     </Link>
                     <Link
-                      href="/product/handcrafted-lippan-mirror-artwork-plaque"
+                      href="/category/lippan-art"
                       className="block p-2 rounded-lg hover:bg-[#FAF7F2] text-[#1E1E24] hover:text-[#9D1B28] transition-colors"
                     >
                       <span className="font-semibold block text-xs">Lippan Mud &amp; Mirror Art</span>
-                      <span className="text-[10px] text-gray-500">Kutch clay dough relief</span>
+                      <span className="text-[10px] text-gray-500">Kutch clay relief &amp; mirror work</span>
                     </Link>
                     <Link
-                      href="/product/botanical-pressed-flower-magnetic-bookmarks"
+                      href="/category/wall-art"
                       className="block p-2 rounded-lg hover:bg-[#FAF7F2] text-[#1E1E24] hover:text-[#9D1B28] transition-colors"
                     >
-                      <span className="font-semibold block text-xs">Magnetic Bookmarks</span>
-                      <span className="text-[10px] text-gray-500">Pressed flowers &amp; resin</span>
+                      <span className="font-semibold block text-xs">3D Texture &amp; Relief Wall Art</span>
+                      <span className="text-[10px] text-gray-500">Custom interior statement pieces</span>
                     </Link>
                   </div>
                 </div>

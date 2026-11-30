@@ -40,13 +40,15 @@ export async function fetchGraphQL<T = any>(query: string, variables?: Record<st
 }
 
 export const GET_PRODUCTS_QUERY = `
-  query GetProducts($first: Int = 50, $categorySlug: String) {
+  query GetProducts($first: Int = 100, $categorySlug: String) {
     products(first: $first, where: { category: $categorySlug }) {
       nodes {
         id
         databaseId
         name
         slug
+        sku
+        featured
         shortDescription
         description
         image {
@@ -58,15 +60,32 @@ export const GET_PRODUCTS_QUERY = `
             sourceUrl
           }
         }
+        productCategories {
+          nodes {
+            name
+            slug
+          }
+        }
+        ... on ProductWithAttributes {
+          attributes {
+            nodes {
+              name
+              options
+            }
+          }
+        }
         ... on SimpleProduct {
           price
           regularPrice
+          salePrice
           stockStatus
           stockQuantity
         }
         ... on VariableProduct {
           price
           regularPrice
+          salePrice
+          stockStatus
           variations {
             nodes {
               id

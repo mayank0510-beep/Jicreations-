@@ -62,7 +62,7 @@ export default function CustomizerPage() {
       productId: selectedProduct.id,
       name: `${selectedProduct.name} ("${line1}")`,
       slug: 'custom-family-nameplate-acrylic-wood',
-      image: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=800&auto=format&fit=crop&q=80',
+      image: 'https://jicreations.srv1566293.hstgr.cloud/wp-content/uploads/2026/11/IMG-20240725-WA0009.jpg',
       price: selectedProduct.basePrice,
       originalPrice: selectedProduct.originalPrice,
       quantity: 1,

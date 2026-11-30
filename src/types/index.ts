@@ -44,6 +44,8 @@ export interface Product {
   bulkTiers?: { minQty: number; pricePerUnit: number; discountPercent: number }[];
   variants?: ProductVariant[];
   tags: string[];
+  pricingNote?: string;
+  wcCategories?: { name: string; slug: string }[];
 }
 
 export interface Workshop {

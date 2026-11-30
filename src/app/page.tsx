@@ -5,13 +5,18 @@ import CustomizerBanner from '@/components/home/CustomizerBanner';
 import WorkshopsShowcase from '@/components/home/WorkshopsShowcase';
 import VideoReelsSection from '@/components/home/VideoReelsSection';
 import ReviewsTicker from '@/components/home/ReviewsTicker';
+import { fetchLiveProducts } from '@/lib/catalog';
 
-export default function HomePage() {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const products = await fetchLiveProducts();
+
   return (
     <div className="space-y-0">
       <HeroSlider />
-      <CategoryCircles />
-      <FeaturedTabs />
+      <CategoryCircles products={products} />
+      <FeaturedTabs products={products} />
       <CustomizerBanner />
       <WorkshopsShowcase />
       <VideoReelsSection />

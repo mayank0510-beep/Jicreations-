@@ -41,7 +41,7 @@ export default function AboutPage() {
 
             <div className="relative rounded-2xl overflow-hidden aspect-4/3 shadow-md">
               <img
-                src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&auto=format&fit=crop&q=80"
+                src="https://jicreations.srv1566293.hstgr.cloud/wp-content/uploads/2026/11/20260807_181145.jpg"
                 alt="Crafting in studio"
                 className="w-full h-full object-cover"
               />

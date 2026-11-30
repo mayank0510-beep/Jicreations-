@@ -17,7 +17,7 @@ const SLIDES = [
     badgeText: '✨ Over 15,000+ Happy Crafters Across India',
     bgGradient: 'from-[#FAF4EC] via-[#FDFBF7] to-[#F7EFE4]',
     accentColor: '#9D1B28',
-    image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://jicreations.srv1566293.hstgr.cloud/wp-content/uploads/2026/11/20260710_163507.jpg',
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const SLIDES = [
     badgeText: '🎨 Complete Material Kit Delivered to Your Home',
     bgGradient: 'from-[#F3F9F7] via-[#FAF7F2] to-[#E8F4F1]',
     accentColor: '#3FA796',
-    image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://jicreations.srv1566293.hstgr.cloud/wp-content/uploads/2026/11/20251211_103516.jpg',
   },
   {
     id: 3,
@@ -45,7 +45,7 @@ const SLIDES = [
     badgeText: '💫 Instant Real-Time 2D Preview Before Order',
     bgGradient: 'from-[#FEF2F0] via-[#FAF7F2] to-[#FDE8E5]',
     accentColor: '#F47B6E',
-    image: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://jicreations.srv1566293.hstgr.cloud/wp-content/uploads/2026/11/IMG20241020180411.jpg',
   },
 ];
 

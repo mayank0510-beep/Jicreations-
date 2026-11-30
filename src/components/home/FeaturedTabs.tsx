@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PRODUCTS } from '@/data/products';
+import { Product } from '@/types';
 import ProductCard from '@/components/product/ProductCard';
 import Link from 'next/link';
 import { ArrowRight, Flame, Sparkles, Scissors, Gift } from 'lucide-react';
@@ -13,28 +13,49 @@ const TABS = [
   { id: 'diy-kits', label: 'DIY Craft Kits', icon: Gift },
 ];
 
-export default function FeaturedTabs() {
+function matchesTab(p: Product, tabId: string): boolean {
+  if (tabId === 'bestsellers') return Boolean(p.isBestseller || p.isFeatured);
+  const wcSlugs = (p.wcCategories || []).map((c) => c.slug);
+  if (tabId === 'mdf-paper-cutouts') {
+    return (
+      p.category === 'mdf-paper-cutouts' ||
+      wcSlugs.some((s) =>
+        ['mdf', 'mdf-boards-cutouts', 'platters', 'tea-light-holders', 'mandalas', 'dot-mandalas', 'lippan-art'].includes(s)
+      )
+    );
+  }
+  if (tabId === 'handmade-art') {
+    return (
+      p.category === 'handmade-art' ||
+      wcSlugs.some((s) => ['handmade-art', 'wall-art', 'crochet', 'ecocast-coasters', 'candles'].includes(s))
+    );
+  }
+  if (tabId === 'diy-kits') {
+    return p.category === 'diy-kits' || wcSlugs.some((s) => ['diy-kits', 'mosaic-art-kits'].includes(s));
+  }
+  return p.category === tabId;
+}
+
+export default function FeaturedTabs({ products }: { products: Product[] }) {
   const [activeTab, setActiveTab] = useState('bestsellers');
 
-  const filteredProducts =
-    activeTab === 'bestsellers'
-      ? PRODUCTS.filter((p) => p.isBestseller || p.isFeatured).slice(0, 8)
-      : PRODUCTS.filter((p) => p.category === activeTab).slice(0, 8);
+  const matched = products.filter((p) => matchesTab(p, activeTab));
+  const filteredProducts = (matched.length > 0 ? matched : products).slice(0, 8);
 
   return (
     <section className="py-12 md:py-20 bg-[#FAF7F2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Title */}
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-12">
           <span className="text-xs font-bold uppercase tracking-widest text-[#9D1B28] block mb-2">
-            Curated For Makers & Art Collectors
+            Curated For Makers &amp; Art Collectors
           </span>
           <h2 className="font-serif-title text-3xl sm:text-4xl font-bold text-[#1E1E24]">
-            Featured Creations & Supplies
+            Featured Creations &amp; Supplies
           </h2>
           <p className="text-xs sm:text-sm text-[#5A5A66] mt-2">
-            Discover precision laser cutouts, handmade ocean resin platters, and complete DIY art kits crafted with love.
+            Discover precision laser cutouts, hand-painted Dot &amp; Lippan mandalas, beeswax candles, and complete DIY kits crafted with love.
           </p>
         </div>
 
@@ -70,7 +91,7 @@ export default function FeaturedTabs() {
         {/* View All CTA */}
         <div className="text-center mt-10 md:mt-14">
           <Link
-            href={activeTab === 'bestsellers' ? '/category/mdf-paper-cutouts' : `/category/${activeTab}`}
+            href={activeTab === 'bestsellers' ? '/category/all' : `/category/${activeTab}`}
             className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF7F2] text-[#9D1B28] border-2 border-[#9D1B28] px-8 py-3 rounded-full font-bold text-sm shadow-sm hover:shadow-md transition-all group"
           >
             <span>Explore All {TABS.find((t) => t.id === activeTab)?.label}</span>
