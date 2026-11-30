@@ -25,11 +25,16 @@ services:
       - "traefik.http.routers.jicreations-frontend-preview.entrypoints=websecure"
       - "traefik.http.routers.jicreations-frontend-preview.tls.certresolver=letsencrypt"
       - "traefik.http.routers.jicreations-frontend-preview.service=jicreations-frontend"
-      # Custom domain router
-      - "traefik.http.routers.jicreations-in-live.rule=Host(`jicreations.in`) || Host(`www.jicreations.in`)"
-      - "traefik.http.routers.jicreations-in-live.entrypoints=websecure"
-      - "traefik.http.routers.jicreations-in-live.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.jicreations-in-live.service=jicreations-frontend"
+      # Custom apex domain router
+      - "traefik.http.routers.jicreations-apex.rule=Host(`jicreations.in`)"
+      - "traefik.http.routers.jicreations-apex.entrypoints=websecure"
+      - "traefik.http.routers.jicreations-apex.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.jicreations-apex.service=jicreations-frontend"
+      # Custom www domain router
+      - "traefik.http.routers.jicreations-www.rule=Host(`www.jicreations.in`)"
+      - "traefik.http.routers.jicreations-www.entrypoints=websecure"
+      - "traefik.http.routers.jicreations-www.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.jicreations-www.service=jicreations-frontend"
     networks:
       - jicreations_frontend_net
 
